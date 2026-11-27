@@ -1,0 +1,54 @@
+* {
+  border: none;
+  font-family: "Iosevka Nerd Font";
+  font-size: 11px;
+  letter-spacing: -0.5px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: #000000;
+  color: #cccccc;
+}
+
+#workspaces,
+#clock,
+#pulseaudio,
+#backlight,
+#battery,
+#network,
+#tray,
+#mpris,
+#custom-sunset {
+  padding: 0 5px;
+  margin: 0;
+}
+
+#workspaces button {
+  padding: 0 0px;
+  color: #4a4a4a;
+}
+
+#workspaces button.active {
+  color: #ffffff;
+}
+
+#workspaces button.urgent {
+  color: #ff5555;
+}
+
+#pulseaudio.muted {
+  color: #4a4a4a;
+}
+
+#battery.warning {
+  color: #ffaa00;
+}
+
+#battery.critical {
+  color: #ff5555;
+}
+
+#network.disconnected {
+  color: #4a4a4a;
+}

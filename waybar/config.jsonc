@@ -1,0 +1,108 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "exclusive": true,
+  "passthrough": false,
+  "gtk-layer-shell": true,
+  "ipc": false,
+  "reload_style_on_change": true,
+  "height": 17,
+  "modules-left": ["custom/power", "ext/workspaces", "mpris"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "tray",
+    "pulseaudio",
+    "pulseaudio#microphone",
+    "backlight",
+    "battery",
+  ],
+  "ext/workspaces": {
+    "num-tags": 9,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "七",
+      "8": "八",
+      "9": "九",
+      "urgent": "",
+      "active": "󰮯",
+    },
+  },
+
+  "dwl/window": {
+    "format": "[{layout}]",
+    //"on-click": "bash ~/.config/mango/scripts/screenshot.sh",
+  },
+
+  "backlight": {
+    "device": "amdgpu_bl1",
+    "format": "{icon} {percent}%",
+    "format-icons": ["", "", "", "", "", "", "", "", ""],
+  },
+  "tray": {
+    "interval": 60,
+    "icon-size": 15,
+    "spacing": 10,
+  },
+  "network": {
+    "format": "",
+    "format-ethernet": "| 󰈀 ",
+    "format-wifi": "{icon}",
+    "format-disconnected": "󰤮 ",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "foot --title='FZF=Network' -e nmtui",
+  },
+  "mpris": {
+    "format": "󰎆 {artist} - {title}",
+    "format-paused": "󰏤 {artist} - {title}",
+    "max-length": 50,
+    //"ignored-players": ["firefox"], // Opcional: ignora players específicos se quiser
+  },
+  "clock": {
+    "format": "{:%d.%m - %H:%M}",
+  },
+  "pulseaudio": {
+    "format": "| {icon} {volume}% |",
+    "format-muted": "  muted",
+    "format-icons": {
+      "headphone": "",
+      "default": [" ", " ", " "],
+    },
+    "on-click-right": "pavucontrol",
+    "signal": 1,
+    "interval": "once",
+    "on-click": "~/Scripts/volume.sh output mute",
+  },
+
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": " {volume}%",
+    "tooltip": false,
+    "format-source-muted": " Muted |",
+    "on-click": "pamixer --default-source -t",
+    "on-scroll-up": "pamixer --default-source -i 2",
+    "on-scroll-down": "pamixer --default-source -d 2",
+    "scroll-step": 5,
+  },
+  "battery": {
+    "bat": "BAT1",
+    "format": "| {icon} {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "interval": 60,
+  },
+  "custom/power": {
+    "format": " 󰣇 ",
+    "icon-size": 16,
+    "tooltip": false,
+    "on-click": "wlogout -C ~/.config/mango/wlogout/style.css -l  ~/.config/mango/wlogout/layout  -b 6 --protocol layer-shell",
+    "on-click-right": "sleep 0.1s && swaync-client -t -sw",
+  },
+}
